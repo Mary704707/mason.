@@ -1,0 +1,2561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mason Mary | Professional Book Specialist Marketer</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        /* =====================================================
+           ROOT VARIABLES
+        ===================================================== */
+        :root {
+            --color-bg-dark: #0b0b0f;
+            --color-bg-darker: #07070a;
+            --color-bg-card: #111117;
+            --color-gold: #c9a227;
+            --color-gold-light: #e8c547;
+            --color-gold-dark: #a68519;
+            --color-white: #ffffff;
+            --color-gray-light: #b8b8c0;
+            --color-gray: #6e6e7a;
+            --color-border: rgba(201, 162, 39, 0.15);
+            
+            --font-heading: 'Cormorant Garamond', serif;
+            --font-body: 'Montserrat', sans-serif;
+            
+            --shadow-soft: 0 10px 40px rgba(0, 0, 0, 0.4);
+            --shadow-gold: 0 15px 50px rgba(201, 162, 39, 0.2);
+            --shadow-strong: 0 25px 80px rgba(0, 0, 0, 0.6);
+            
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-slow: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* =====================================================
+           RESET & BASE STYLES
+        ===================================================== */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--color-bg-dark);
+            color: var(--color-white);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* =====================================================
+           PRELOADER
+        ===================================================== */
+        .preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--color-bg-darker);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 99999;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+
+        .preloader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .preloader-logo {
+            font-family: var(--font-heading);
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--color-gold);
+            margin-bottom: 40px;
+            letter-spacing: 3px;
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { text-shadow: 0 0 20px rgba(201, 162, 39, 0.3); }
+            50% { text-shadow: 0 0 40px rgba(201, 162, 39, 0.6); }
+        }
+
+        .preloader-spinner {
+            width: 60px;
+            height: 60px;
+            border: 3px solid var(--color-border);
+            border-top-color: var(--color-gold);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .preloader-text {
+            margin-top: 30px;
+            color: var(--color-gray);
+            font-size: 0.85rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+
+        /* =====================================================
+           NAVIGATION
+        ===================================================== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 25px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .navbar.scrolled {
+            background: rgba(11, 11, 15, 0.97);
+            padding: 18px 6%;
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .nav-brand-img {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--color-gold);
+            transition: var(--transition);
+        }
+
+        .nav-brand-img:hover {
+            transform: scale(1.1);
+            box-shadow: var(--shadow-gold);
+        }
+
+        .nav-brand-text {
+            font-family: var(--font-heading);
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--color-gold);
+            letter-spacing: 1px;
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 45px;
+        }
+
+        .nav-menu a {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--color-white);
+            letter-spacing: 1px;
+            position: relative;
+            padding: 5px 0;
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--color-gold), var(--color-gold-light));
+            transition: var(--transition);
+        }
+
+        .nav-menu a:hover {
+            color: var(--color-gold);
+        }
+
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            background: linear-gradient(135deg, var(--color-gold), var(--color-gold-light));
+            color: var(--color-bg-dark) !important;
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .nav-cta::after {
+            display: none;
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-gold);
+            color: var(--color-bg-dark) !important;
+        }
+
+        .mobile-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        .mobile-toggle span {
+            width: 28px;
+            height: 2px;
+            background: var(--color-gold);
+            border-radius: 2px;
+            transition: var(--transition);
+        }
+
+        .mobile-toggle.active span:nth-child(1) {
+            transform: rotate(45deg) translate(6px, 6px);
+        }
+
+        .mobile-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .mobile-toggle.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(6px, -6px);
+        }
+
+        /* =====================================================
+           HERO SECTION
+        ===================================================== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 140px 6% 100px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -30%;
+            width: 80%;
+            height: 150%;
+            background: radial-gradient(ellipse, rgba(201, 162, 39, 0.08) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(to top, var(--color-bg-dark), transparent);
+            pointer-events: none;
+        }
+
+        .hero-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 80px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content {
+            animation: slideInLeft 1s ease forwards;
+            opacity: 0;
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-60px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: rgba(201, 162, 39, 0.1);
+            border: 1px solid var(--color-border);
+            padding: 12px 28px;
+            border-radius: 50px;
+            margin-bottom: 30px;
+        }
+
+        .hero-badge i {
+            color: var(--color-gold);
+            font-size: 1.1rem;
+        }
+
+        .hero-badge span {
+            color: var(--color-gold);
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .hero-title {
+            font-family: var(--font-heading);
+            font-size: 4.5rem;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 28px;
+            color: var(--color-white);
+        }
+
+        .hero-title .highlight {
+            color: var(--color-gold);
+            position: relative;
+            display: inline-block;
+        }
+
+        .hero-title .highlight::after {
+            content: '';
+            position: absolute;
+            bottom: 8px;
+            left: 0;
+            width: 100%;
+            height: 12px;
+            background: rgba(201, 162, 39, 0.2);
+            z-index: -1;
+        }
+
+        .hero-description {
+            font-size: 1.15rem;
+            color: var(--color-gray-light);
+            margin-bottom: 40px;
+            line-height: 1.9;
+            max-width: 540px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 18px 40px;
+            border-radius: 50px;
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            cursor: pointer;
+            border: none;
+            transition: var(--transition);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--color-gold), var(--color-gold-light));
+            color: var(--color-bg-dark);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-gold);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--color-gold);
+            color: var(--color-white);
+        }
+
+        .btn-outline:hover {
+            background: rgba(201, 162, 39, 0.1);
+            transform: translateY(-5px);
+        }
+
+        .hero-visual {
+            position: relative;
+            animation: slideInRight 1s ease 0.3s forwards;
+            opacity: 0;
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(60px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .hero-image-wrapper {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-image-glow {
+            position: absolute;
+            width: 380px;
+            height: 380px;
+            background: radial-gradient(circle, rgba(201, 162, 39, 0.25), transparent 70%);
+            border-radius: 50%;
+            animation: pulseGlow 4s ease-in-out infinite;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.15); opacity: 1; }
+        }
+
+        .hero-image {
+            width: 380px;
+            height: 380px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--color-gold);
+            box-shadow: var(--shadow-gold);
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-floating {
+            position: absolute;
+            background: var(--color-bg-card);
+            border: 1px solid var(--color-border);
+            border-radius: 20px;
+            padding: 18px 28px;
+            z-index: 3;
+            animation: floatBadge 3s ease-in-out infinite;
+        }
+
+        @keyframes floatBadge {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+
+        .hero-floating.float-1 {
+            top: 8%;
+            right: 5%;
+        }
+
+        .hero-floating.float-2 {
+            bottom: 12%;
+            left: 2%;
+            animation-delay: 1.5s;
+        }
+
+        .hero-floating .number {
+            font-family: var(--font-heading);
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--color-gold);
+            line-height: 1;
+        }
+
+        .hero-floating .label {
+            font-size: 0.7rem;
+            color: var(--color-gray);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* =====================================================
+           TRUST BADGES SECTION
+        ===================================================== */
+        .trust-section {
+            padding: 50px 6%;
+            background: var(--color-bg-darker);
+            border-top: 1px solid var(--color-border);
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .trust-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .trust-title {
+            text-align: center;
+            color: var(--color-gray);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin-bottom: 35px;
+        }
+
+        .trust-grid {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 60px;
+            flex-wrap: wrap;
+        }
+
+        .trust-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            transition: var(--transition);
+        }
+
+        .trust-item:hover {
+            transform: translateY(-3px);
+        }
+
+        .trust-item:hover i {
+            color: var(--color-gold-light);
+        }
+
+        .trust-item i {
+            font-size: 1.6rem;
+            color: var(--color-gold);
+            transition: var(--transition);
+        }
+
+        .trust-item span {
+            font-size: 0.85rem;
+            color: var(--color-gray-light);
+            font-weight: 500;
+        }
+
+        /* =====================================================
+           SECTION COMMON STYLES
+        ===================================================== */
+        .section {
+            padding: 120px 6%;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 70px;
+        }
+
+        .section-subtitle {
+            display: inline-block;
+            color: var(--color-gold);
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin-bottom: 18px;
+            position: relative;
+        }
+
+        .section-subtitle::before,
+        .section-subtitle::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 40px;
+            height: 1px;
+            background: var(--color-gold);
+        }
+
+        .section-subtitle::before {
+            right: calc(100% + 15px);
+        }
+
+        .section-subtitle::after {
+            left: calc(100% + 15px);
+        }
+
+        .section-title {
+            font-family: var(--font-heading);
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--color-white);
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .section-title .highlight {
+            color: var(--color-gold);
+        }
+
+        .section-description {
+            color: var(--color-gray-light);
+            font-size: 1.05rem;
+            line-height: 1.8;
+        }
+
+        /* =====================================================
+           ABOUT SECTION
+        ===================================================== */
+        .about-section {
+            background: var(--color-bg-darker);
+        }
+
+        .about-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 100px;
+            align-items: center;
+        }
+
+        .about-image-wrapper {
+            position: relative;
+        }
+
+        .about-image {
+            width: 100%;
+            max-width: 480px;
+            border-radius: 25px;
+            box-shadow: var(--shadow-strong);
+        }
+
+        .about-image-frame {
+            position: absolute;
+            top: -25px;
+            left: -25px;
+            width: 100%;
+            max-width: 480px;
+            height: 100%;
+            border: 3px solid var(--color-gold);
+            border-radius: 25px;
+            z-index: -1;
+        }
+
+        .about-experience {
+            position: absolute;
+            bottom: -25px;
+            right: -25px;
+            background: linear-gradient(135deg, var(--color-gold), var(--color-gold-light));
+            color: var(--color-bg-dark);
+            padding: 30px 40px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: var(--shadow-gold);
+        }
+
+        .about-experience .number {
+            font-family: var(--font-heading);
+            font-size: 3rem;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .about-experience .text {
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .about-content h3 {
+            font-family: var(--font-heading);
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 25px;
+            line-height: 1.2;
+        }
+
+        .about-text {
+            color: var(--color-gray-light);
+            margin-bottom: 20px;
+            line-height: 1.9;
+        }
+
+        .about-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .about-feature {
+            display: flex;
+            align-items: flex-start;
+            gap: 18px;
+        }
+
+        .about-feature-icon {
+            width: 55px;
+            height: 55px;
+            background: rgba(201, 162, 39, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            border: 1px solid var(--color-border);
+        }
+
+        .about-feature-icon i {
+            font-size: 1.3rem;
+            color: var(--color-gold);
+        }
+
+        .about-feature-text h4 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .about-feature-text p {
+            font-size: 0.85rem;
+            color: var(--color-gray);
+        }
+
+        /* =====================================================
+           SERVICES SECTION
+        ===================================================== */
+        .services-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 35px;
+        }
+
+        .service-card {
+            background: var(--color-bg-card);
+            padding: 50px 40px;
+            border-radius: 25px;
+            border: 1px solid var(--color-border);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--color-gold), var(--color-gold-light));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: var(--transition);
+        }
+
+        .service-card:hover {
+            transform: translateY(-12px);
+            border-color: var(--color-gold);
+            box-shadow: var(--shadow-gold);
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .service-icon {
+            width: 80px;
+            height: 80px;
+            background: rgba(201, 162, 39, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 30px;
+            transition: var(--transition);
+            border: 1px solid var(--color-border);
+        }
+
+        .service-card:hover .service-icon {
+            background: linear-gradient(135deg, var(--color-gold), var(--color-gold-light));
+            border-color: transparent;
+        }
+
+        .service-icon i {
+            font-size: 2rem;
+            color: var(--color-gold);
+            transition: var(--transition);
+        }
+
+        .service-card:hover .service-icon i {
+            color: var(--color-bg-dark);
+        }
+
+        .service-card h3 {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .service-card p {
+            color: var(--color-gray-light);
+            font-size: 0.95rem;
+            line-height: 1.8;
+        }
+
+        /* =====================================================
+           PROCESS SECTION
+        ===================================================== */
+        .process-section {
+            background: var(--color-bg-darker);
+        }
+
+        .process-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 35px;
+        }
+
+        .process-card {
+            text-align: center;
+            padding: 45px 30px;
+            background: var(--color-bg-card);
+            border-radius: 25px;
+            border: 1px solid var(--color-border);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .process-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--color-gold);
+        }
+
+        .process-number {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, var(--color-gold), var(--color-gold-light));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 30px;
+            font-family: var(--font-heading);
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--color-bg-dark);
+        }
+
+        .process-card h3 {
+            font-family: var(--font-heading);
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .process-card p {
+            color: var(--color-gray-light);
+            font-size: 0.9rem;
+            line-height: 1.7;
+        }
+
+        /* =====================================================
+           FEATURED AUTHORS SECTION
+        ===================================================== */
+        .authors-grid {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 50px;
+        }
+
+        .author-card {
+            background: var(--color-bg-card);
+            border-radius: 30px;
+            padding: 50px 40px;
+            text-align: center;
+            border: 1px solid var(--color-border);
+            transition: var(--transition-slow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .author-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(201, 162, 39, 0.03), transparent);
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .author-card:hover {
+            transform: translateY(-15px);
+            border-color: var(--color-gold);
+            box-shadow: var(--shadow-gold);
+        }
+
+        .author-card:hover::before {
+            opacity: 1;
+        }
+
+        .author-photo-container {
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .author-photo-link {
+            display: inline-block;
+            position: relative;
+        }
+
+        .author-photo {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--color-gold);
+            transition: var(--transition);
+        }
+
+        .author-card:hover .author-photo {
+            transform: scale(1.08);
+            box-shadow: var(--shadow-gold);
+        }
+
+        .author-book-container {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 30px;
+            z-index: 1;
+        }
+
+        .author-book-link {
+            display: block;
+            transition: var(--transition);
+        }
+
+        .author-book-link:hover {
+            transform: scale(1.05) perspective(1000px) rotateY(5deg);
+        }
+
+        .author-book {
+            width: 180px;
+            height: 270px;
+            object-fit: cover;
+            border-radius: 12px;
+            box-shadow: var(--shadow-strong);
+        }
+
+        .amazon-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: #ff9900;
+            color: #000;
+            padding: 12px 28px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-top: 20px;
+            transition: var(--transition);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .amazon-button:hover {
+            transform: scale(1.08);
+            box-shadow: 0 10px 30px rgba(255, 153, 0, 0.4);
+        }
+
+        .amazon-button i {
+            font-size: 1.2rem;
+        }
+
+        .author-name {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .author-email {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--color-gold);
+            font-size: 0.95rem;
+            margin-bottom: 12px;
+            transition: var(--transition);
+            position: relative;
+            z-index: 1;
+        }
+
+        .author-email:hover {
+            color: var(--color-gold-light);
+        }
+
+        .author-role {
+            color: var(--color-gray);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* =====================================================
+           TESTIMONIALS SECTION
+        ===================================================== */
+        .testimonials-section {
+            background: var(--color-bg-darker);
+        }
+
+        .testimonials-grid {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+        }
+
+        .testimonial-card {
+            background: var(--color-bg-card);
+            padding: 50px 45px;
+            border-radius: 25px;
+            border: 1px solid var(--color-border);
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--color-gold);
+        }
+
+        .testimonial-quote {
+            position: absolute;
+            top: 30px;
+            right: 40px;
+            font-size: 5rem;
+            color: rgba(201, 162, 39, 0.15);
+            font-family: Georgia, serif;
+            line-height: 1;
+        }
+
+        .testimonial-stars {
+            color: var(--color-gold);
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+            letter-spacing: 3px;
+        }
+
+        .testimonial-text {
+            color: var(--color-gray-light);
+            font-size: 1.05rem;
+            line-height: 1.9;
+            font-style: italic;
+            margin-bottom: 35px;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .testimonial-author-img {
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--color-gold);
+        }
+
+        .testimonial-author-info h4 {
+            font-size: 1.15rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .testimonial-author-info span {
+            color: var(--color-gold);
+            font-size: 0.85rem;
+        }
+
+        /* =====================================================
+           FOUNDER SECTION
+        ===================================================== */
+        .founder-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1.3fr;
+            gap: 100px;
+            align-items: center;
+        }
+
+        .founder-image-wrapper {
+            position: relative;
+        }
+
+        .founder-image {
+            width: 100%;
+            max-width: 450px;
+            border-radius: 25px;
+            border: 4px solid var(--color-gold);
+            box-shadow: var(--shadow-gold);
+        }
+
+        .founder-badge {
+            position: absolute;
+            bottom: 40px;
+            right: -30px;
+            background: linear-gradient(135deg, var(--color-gold), var(--color-gold-light));
+            color: var(--color-bg-dark);
+            padding: 25px 35px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: var(--shadow-gold);
+        }
+
+        .founder-badge .number {
+            font-family: var(--font-heading);
+            font-size: 2.5rem;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .founder-badge .text {
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .founder-content h2 {
+            font-family: var(--font-heading);
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 18px;
+            line-height: 1.2;
+        }
+
+        .founder-title {
+            color: var(--color-gold);
+            font-size: 1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 30px;
+        }
+
+        .founder-text {
+            color: var(--color-gray-light);
+            margin-bottom: 20px;
+            line-height: 1.9;
+        }
+
+        .founder-signature {
+            font-family: var(--font-heading);
+            font-size: 2.5rem;
+            color: var(--color-gold);
+            font-style: italic;
+            margin: 35px 0;
+        }
+
+        .founder-contact {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            background: rgba(201, 162, 39, 0.1);
+            padding: 25px 30px;
+            border-radius: 20px;
+            border-left: 4px solid var(--color-gold);
+        }
+
+        .founder-contact i {
+            font-size: 1.8rem;
+            color: var(--color-gold);
+        }
+
+        .founder-contact-text strong {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .founder-contact-text a {
+            color: var(--color-gold);
+            font-weight: 500;
+        }
+
+        .founder-contact-text a:hover {
+            color: var(--color-gold-light);
+        }
+
+        /* =====================================================
+           CONTACT SECTION
+        ===================================================== */
+        .contact-section {
+            background: var(--color-bg-darker);
+        }
+
+        .contact-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1.4fr;
+            gap: 80px;
+        }
+
+        .contact-info h3 {
+            font-family: var(--font-heading);
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .contact-info > p {
+            color: var(--color-gray-light);
+            margin-bottom: 40px;
+            line-height: 1.8;
+        }
+
+        .contact-item {
+            display: flex;
+            gap: 22px;
+            padding: 28px 30px;
+            background: var(--color-bg-card);
+            border-radius: 20px;
+            border: 1px solid var(--color-border);
+            margin-bottom: 22px;
+            transition: var(--transition);
+        }
+
+        .contact-item:hover {
+            transform: translateX(10px);
+            border-color: var(--color-gold);
+        }
+
+        .contact-item-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(201, 162, 39, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .contact-item-icon i {
+            font-size: 1.4rem;
+            color: var(--color-gold);
+        }
+
+        .contact-item-text h4 {
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+        }
+
+        .contact-item-text p {
+            color: var(--color-gray-light);
+            font-size: 0.9rem;
+        }
+
+        .contact-item-text a {
+            color: var(--color-gold);
+        }
+
+        .contact-form-wrapper {
+            background: var(--color-bg-card);
+            padding: 55px;
+            border-radius: 30px;
+            border: 1px solid var(--color-border);
+        }
+
+        .contact-form-wrapper h3 {
+            font-family: var(--font-heading);
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .form-description {
+            color: var(--color-gray-light);
+            margin-bottom: 35px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 22px;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 18px 22px;
+            background: var(--color-bg-darker);
+            border: 2px solid var(--color-border);
+            border-radius: 14px;
+            color: var(--color-white);
+            font-family: var(--font-body);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--color-gold);
+            box-shadow: 0 0 25px rgba(201, 162, 39, 0.1);
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: var(--color-gray);
+        }
+
+        .form-group textarea {
+            min-height: 160px;
+            resize: vertical;
+        }
+
+        .form-group select {
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23c9a227' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 18px center;
+        }
+
+        .form-group select option {
+            background: var(--color-bg-dark);
+            color: var(--color-white);
+        }
+
+        .form-submit {
+            width: 100%;
+            padding: 20px;
+            background: linear-gradient(135deg, var(--color-gold), var(--color-gold-light));
+            border: none;
+            border-radius: 14px;
+            color: var(--color-bg-dark);
+            font-family: var(--font-body);
+            font-size: 1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .form-submit:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-gold);
+        }
+
+        .form-note {
+            text-align: center;
+            color: var(--color-gray);
+            font-size: 0.85rem;
+            margin-top: 25px;
+        }
+
+        .form-note i {
+            color: var(--color-gold);
+            margin-right: 8px;
+        }
+
+        /* =====================================================
+           FOOTER
+        ===================================================== */
+        .footer {
+            background: var(--color-bg-darker);
+            padding: 90px 6% 35px;
+            border-top: 1px solid var(--color-border);
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.6fr 1fr 1fr 1fr;
+            gap: 70px;
+            margin-bottom: 70px;
+        }
+
+        .footer-brand {
+            padding-right: 30px;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .footer-logo-img {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--color-gold);
+        }
+
+        .footer-logo-text {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--color-gold);
+        }
+
+        .footer-brand p {
+            color: var(--color-gray-light);
+            margin-bottom: 30px;
+            line-height: 1.8;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 15px;
+        }
+
+        .footer-social a {
+            width: 48px;
+            height: 48px;
+            background: rgba(201, 162, 39, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-gold);
+            transition: var(--transition);
+            border: 1px solid var(--color-border);
+        }
+
+        .footer-social a:hover {
+            background: linear-gradient(135deg, var(--color-gold), var(--color-gold-light));
+            color: var(--color-bg-dark);
+            transform: translateY(-5px);
+            border-color: transparent;
+        }
+
+        .footer-column h4 {
+            font-family: var(--font-heading);
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 30px;
+            color: var(--color-white);
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .footer-column h4::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 45px;
+            height: 2px;
+            background: var(--color-gold);
+        }
+
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+
+        .footer-links a {
+            color: var(--color-gray-light);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--color-gold);
+            transform: translateX(8px);
+        }
+
+        .footer-links i {
+            font-size: 0.7rem;
+            color: var(--color-gold);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid var(--color-border);
+            padding-top: 35px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-copyright {
+            color: var(--color-gray);
+            font-size: 0.9rem;
+        }
+
+        .footer-copyright a {
+            color: var(--color-gold);
+        }
+
+        .footer-badges {
+            display: flex;
+            gap: 30px;
+        }
+
+        .footer-badge {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--color-gray);
+            font-size: 0.85rem;
+        }
+
+        .footer-badge i {
+            color: var(--color-gold);
+        }
+
+        /* =====================================================
+           BACK TO TOP
+        ===================================================== */
+        .back-to-top {
+            position: fixed;
+            bottom: 35px;
+            right: 35px;
+            width: 55px;
+            height: 55px;
+            background: linear-gradient(135deg, var(--color-gold), var(--color-gold-light));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-bg-dark);
+            font-size: 1.3rem;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            z-index: 999;
+            box-shadow: var(--shadow-gold);
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-6px);
+        }
+
+        /* =====================================================
+           SCROLL ANIMATIONS
+        ===================================================== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: var(--transition-slow);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-60px);
+            transition: var(--transition-slow);
+        }
+
+        .reveal-left.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .reveal-right {
+            opacity: 0;
+            transform: translateX(60px);
+            transition: var(--transition-slow);
+        }
+
+        .reveal-right.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .reveal-scale {
+            opacity: 0;
+            transform: scale(0.85);
+            transition: var(--transition-slow);
+        }
+
+        .reveal-scale.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* =====================================================
+           RESPONSIVE DESIGN
+        ===================================================== */
+        @media (max-width: 1200px) {
+            .hero-title {
+                font-size: 3.5rem;
+            }
+
+            .hero-image {
+                width: 320px;
+                height: 320px;
+            }
+
+            .hero-image-glow {
+                width: 340px;
+                height: 340px;
+            }
+
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .process-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 992px) {
+            .mobile-toggle {
+                display: flex;
+            }
+
+            .nav-menu {
+                position: fixed;
+                top: 0;
+                left: -100%;
+                width: 100%;
+                height: 100vh;
+                background: var(--color-bg-dark);
+                flex-direction: column;
+                justify-content: center;
+                gap: 35px;
+                transition: var(--transition);
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .nav-menu a {
+                font-size: 1.4rem;
+            }
+
+            .hero-container,
+            .about-container,
+            .founder-container,
+            .contact-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-visual {
+                order: -1;
+            }
+
+            .hero-title {
+                font-size: 3rem;
+            }
+
+            .hero-image {
+                width: 280px;
+                height: 280px;
+            }
+
+            .hero-image-glow {
+                width: 300px;
+                height: 300px;
+            }
+
+            .hero-floating {
+                display: none;
+            }
+
+            .about-image-wrapper,
+            .founder-image-wrapper {
+                display: flex;
+                justify-content: center;
+            }
+
+            .about-image-frame {
+                display: none;
+            }
+
+            .about-features {
+                grid-template-columns: 1fr;
+            }
+
+            .section-subtitle::before,
+            .section-subtitle::after {
+                display: none;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .section-title {
+                font-size: 2.2rem;
+            }
+
+            .hero-image {
+                width: 250px;
+                height: 250px;
+            }
+
+            .services-grid,
+            .authors-grid,
+            .testimonials-grid,
+            .process-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .trust-grid {
+                flex-direction: column;
+                gap: 25px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .footer-column h4::after {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+
+            .footer-social {
+                justify-content: center;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+
+            .hero-image {
+                width: 220px;
+                height: 220px;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .contact-form-wrapper {
+                padding: 35px 25px;
+            }
+
+            .author-book {
+                width: 150px;
+                height: 225px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- =====================================================
+         PRELOADER
+    ===================================================== -->
+    <div class="preloader">
+        <div class="preloader-logo">Mason Mary</div>
+        <div class="preloader-spinner"></div>
+        <div class="preloader-text">Loading Excellence...</div>
+    </div>
+
+    <!-- =====================================================
+         NAVIGATION
+    ===================================================== -->
+    <nav class="navbar">
+        <a href="#home" class="nav-brand">
+            <img src="mason mary.jpg" alt="Mason Mary" class="nav-brand-img" onerror="this.src='https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=55&h=55&fit=crop&crop=face'">
+            <span class="nav-brand-text">Mason Mary</span>
+        </a>
+        <ul class="nav-menu">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#authors">Authors</a></li>
+            <li><a href="#contact" class="nav-cta">Contact Me</a></li>
+        </ul>
+        <div class="mobile-toggle">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- =====================================================
+         HERO SECTION
+    ===================================================== -->
+    <section class="hero" id="home">
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <i class="fas fa-award"></i>
+                    <span>Professional Book Marketing</span>
+                </div>
+                <h1 class="hero-title">
+                    Transform Your <span class="highlight">Book</span> Into A Bestseller
+                </h1>
+                <p class="hero-description">
+                    I'm Mason Mary, your dedicated Book Specialist Marketer helping authors worldwide achieve their publishing dreams through strategic marketing and proven sales optimization techniques.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#contact" class="btn btn-primary">
+                        <i class="fas fa-envelope"></i>
+                        Get Started
+                    </a>
+                    <a href="#authors" class="btn btn-outline">
+                        <i class="fas fa-users"></i>
+                        Success Stories
+                    </a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-image-wrapper">
+                    <div class="hero-image-glow"></div>
+                    <img src="mason mary.jpg" alt="Mason Mary - Book Specialist Marketer" class="hero-image" onerror="this.src='https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=380&h=380&fit=crop&crop=face'">
+                    <div class="hero-floating float-1">
+                        <div class="number">100+</div>
+                        <div class="label">Authors Served</div>
+                    </div>
+                    <div class="hero-floating float-2">
+                        <div class="number">95%</div>
+                        <div class="label">Success Rate</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================
+         TRUST SECTION
+    ===================================================== -->
+    <section class="trust-section">
+        <div class="trust-container">
+            <p class="trust-title">Trusted By Authors Worldwide</p>
+            <div class="trust-grid">
+                <div class="trust-item">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>100% Secure</span>
+                </div>
+                <div class="trust-item">
+                    <i class="fas fa-envelope"></i>
+                    <span>Email Communication</span>
+                </div>
+                <div class="trust-item">
+                    <i class="fas fa-file-contract"></i>
+                    <span>Documented Process</span>
+                </div>
+                <div class="trust-item">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Verified Results</span>
+                </div>
+                <div class="trust-item">
+                    <i class="fas fa-handshake"></i>
+                    <span>Professional Service</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================
+         ABOUT SECTION
+    ===================================================== -->
+    <section class="section about-section" id="about">
+        <div class="about-container">
+            <div class="about-image-wrapper reveal-left">
+                <img src="mason mary.jpg" alt="Mason Mary" class="about-image" onerror="this.src='https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=480&h=600&fit=crop&crop=face'">
+                <div class="about-image-frame"></div>
+                <div class="about-experience">
+                    <div class="number">5+</div>
+                    <div class="text">Years Experience</div>
+                </div>
+            </div>
+            <div class="about-content reveal-right">
+                <span class="section-subtitle">About Me</span>
+                <h3>Your Partner in <span class="highlight">Publishing Success</span></h3>
+                <p class="about-text">
+                    I'm Mason Mary, a passionate Book Specialist Marketer dedicated to helping authors navigate the complex world of book publishing and marketing. With years of experience in the industry, I've helped countless authors transform their manuscripts into bestsellers.
+                </p>
+                <p class="about-text">
+                    My approach is simple: professional service, transparent communication, and results-driven strategies. All our projects and conversations are handled via email to ensure everything is properly documented, accountable, and transparent.
+                </p>
+                <div class="about-features">
+                    <div class="about-feature">
+                        <div class="about-feature-icon">
+                            <i class="fas fa-bullseye"></i>
+                        </div>
+                        <div class="about-feature-text">
+                            <h4>Strategic Marketing</h4>
+                            <p>Targeted campaigns for your readers</p>
+                        </div>
+                    </div>
+                    <div class="about-feature">
+                        <div class="about-feature-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="about-feature-text">
+                            <h4>Sales Optimization</h4>
+                            <p>Proven techniques to boost sales</p>
+                        </div>
+                    </div>
+                    <div class="about-feature">
+                        <div class="about-feature-icon">
+                            <i class="fas fa-envelope-open-text"></i>
+                        </div>
+                        <div class="about-feature-text">
+                            <h4>Email Communication</h4>
+                            <p>All projects fully documented</p>
+                        </div>
+                    </div>
+                    <div class="about-feature">
+                        <div class="about-feature-icon">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <div class="about-feature-text">
+                            <h4>Proven Results</h4>
+                            <p>Track record of author success</p>
+                        </div>
+                    </div>
+                </div>
+                <a href="#contact" class="btn btn-primary">
+                    <i class="fas fa-envelope"></i>
+                    Work With Me
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================
+         SERVICES SECTION
+    ===================================================== -->
+    <section class="section" id="services">
+        <div class="section-header reveal">
+            <span class="section-subtitle">What I Offer</span>
+            <h2 class="section-title">Professional <span class="highlight">Marketing Services</span></h2>
+            <p class="section-description">Comprehensive book marketing solutions designed to maximize your reach and boost sales</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card reveal">
+                <div class="service-icon">
+                    <i class="fas fa-book-open"></i>
+                </div>
+                <h3>Book Launch Strategy</h3>
+                <p>Comprehensive launch plans designed to maximize your book's visibility from day one with strategic timing and coordinated marketing efforts.</p>
+            </div>
+            <div class="service-card reveal">
+                <div class="service-icon">
+                    <i class="fas fa-bullhorn"></i>
+                </div>
+                <h3>Marketing Campaigns</h3>
+                <p>Data-driven marketing campaigns that connect your book with readers actively searching for their next great read in your genre.</p>
+            </div>
+            <div class="service-card reveal">
+                <div class="service-icon">
+                    <i class="fab fa-amazon"></i>
+                </div>
+                <h3>Amazon Optimization</h3>
+                <p>Expert optimization of your Amazon listings including keywords, categories, and descriptions to improve discoverability and conversions.</p>
+            </div>
+            <div class="service-card reveal">
+                <div class="service-icon">
+                    <i class="fas fa-pen-fancy"></i>
+                </div>
+                <h3>Author Branding</h3>
+                <p>Build a compelling author brand that resonates with your target audience and establishes you as an authority in your genre.</p>
+            </div>
+            <div class="service-card reveal">
+                <div class="service-icon">
+                    <i class="fas fa-chart-pie"></i>
+                </div>
+                <h3>Sales Analytics</h3>
+                <p>Detailed analytics and reporting to track your book's performance, identify opportunities, and optimize your marketing strategy.</p>
+            </div>
+            <div class="service-card reveal">
+                <div class="service-icon">
+                    <i class="fas fa-star"></i>
+                </div>
+                <h3>Featured Promotion</h3>
+                <p>Premium placement opportunities to showcase your book to a wider audience and drive significant sales growth.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================
+         PROCESS SECTION
+    ===================================================== -->
+    <section class="section process-section">
+        <div class="section-header reveal">
+            <span class="section-subtitle">How It Works</span>
+            <h2 class="section-title">Simple <span class="highlight">Process</span>, Powerful Results</h2>
+            <p class="section-description">A streamlined approach designed for your success</p>
+        </div>
+        <div class="process-grid">
+            <div class="process-card reveal">
+                <div class="process-number">01</div>
+                <h3>Initial Contact</h3>
+                <p>Reach out via email with your book details. I'll respond within 24-48 hours.</p>
+            </div>
+            <div class="process-card reveal">
+                <div class="process-number">02</div>
+                <h3>Strategy Development</h3>
+                <p>We develop a customized marketing strategy tailored to your book and audience.</p>
+            </div>
+            <div class="process-card reveal">
+                <div class="process-number">03</div>
+                <h3>Implementation</h3>
+                <p>I execute the marketing plan while keeping you informed through regular updates.</p>
+            </div>
+            <div class="process-card reveal">
+                <div class="process-number">04</div>
+                <h3>Results & Growth</h3>
+                <p>Watch your book sales grow with detailed reports and ongoing optimization.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================
+         FEATURED AUTHORS SECTION
+    ===================================================== -->
+    <section class="section" id="authors">
+        <div class="section-header reveal">
+            <span class="section-subtitle">Featured Authors</span>
+            <h2 class="section-title">Success <span class="highlight">Stories</span></h2>
+            <p class="section-description">Meet some of the talented authors I've had the privilege to work with</p>
+        </div>
+        <div class="authors-grid">
+            
+            <!-- Author 1: James Victor -->
+            <div class="author-card reveal-scale">
+                <div class="author-photo-container">
+                    <a href="https://www.amazon.com/s?k=James+Victor+author" target="_blank" rel="noopener noreferrer" class="author-photo-link">
+                        <img src="James Victor pic.webp" alt="James Victor" class="author-photo" onerror="this.src='https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&h=150&fit=crop&crop=face'">
+                    </a>
+                </div>
+                <div class="author-book-container">
+                    <a href="https://www.amazon.com/s?k=James+Victor+author" target="_blank" rel="noopener noreferrer" class="author-book-link">
+                        <img src="James Victor.jpg" alt="James Victor Book" class="author-book" onerror="this.src='https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=180&h=270&fit=crop'">
+                    </a>
+                </div>
+                <a href="https://www.amazon.com/s?k=James+Victor+author" target="_blank" rel="noopener noreferrer" class="amazon-button">
+                    <i class="fab fa-amazon"></i>
+                    Buy on Amazon
+                </a>
+                <h3 class="author-name">James Victor</h3>
+                <a href="mailto:jamesdavidvictor6@gmail.com" class="author-email">
+                    <i class="fas fa-envelope"></i>
+                    jamesdavidvictor6@gmail.com
+                </a>
+                <p class="author-role">Published Author</p>
+            </div>
+
+            <!-- Author 2: Rachael c. Duncan -->
+            <div class="author-card reveal-scale">
+                <div class="author-photo-container">
+                    <a href="https://www.amazon.com/s?k=Rachael+Duncan+author" target="_blank" rel="noopener noreferrer" class="author-photo-link">
+                        <img src="Rachael c.Duncan pic.webp" alt="Rachael c. Duncan" class="author-photo" onerror="this.src='https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&h=150&fit=crop&crop=face'">
+                    </a>
+                </div>
+                <div class="author-book-container">
+                    <a href="https://www.amazon.com/s?k=Rachael+Duncan+author" target="_blank" rel="noopener noreferrer" class="author-book-link">
+                        <img src="Rachael c. Duncan book.jpg" alt="Rachael c. Duncan Book" class="author-book" onerror="this.src='https://images.unsplash.com/photo-1512820790803-83ca734da794?w=180&h=270&fit=crop'">
+                    </a>
+                </div>
+                <a href="https://www.amazon.com/s?k=Rachael+Duncan+author" target="_blank" rel="noopener noreferrer" class="amazon-button">
+                    <i class="fab fa-amazon"></i>
+                    Buy on Amazon
+                </a>
+                <h3 class="author-name">Rachael c. Duncan</h3>
+                <a href="mailto:authorrachaelduncan@gmail.com" class="author-email">
+                    <i class="fas fa-envelope"></i>
+                    authorrachaelduncan@gmail.com
+                </a>
+                <p class="author-role">Published Author</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- =====================================================
+         TESTIMONIALS SECTION
+    ===================================================== -->
+    <section class="section testimonials-section">
+        <div class="section-header reveal">
+            <span class="section-subtitle">Testimonials</span>
+            <h2 class="section-title">What <span class="highlight">Authors</span> Say</h2>
+            <p class="section-description">Real feedback from real authors who've experienced our services</p>
+        </div>
+        <div class="testimonials-grid">
+            <div class="testimonial-card reveal">
+                <div class="testimonial-quote">"</div>
+                <div class="testimonial-stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p class="testimonial-text">
+                    Working with Mason Mary transformed my book's success. The professional email communication kept everything organized and transparent. My book sales increased significantly within the first month!
+                </p>
+                <div class="testimonial-author">
+                    <img src="James Victor pic.webp" alt="James Victor" class="testimonial-author-img" onerror="this.src='https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=65&h=65&fit=crop&crop=face'">
+                    <div class="testimonial-author-info">
+                        <h4>James Victor</h4>
+                        <span>Published Author</span>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card reveal">
+                <div class="testimonial-quote">"</div>
+                <div class="testimonial-stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p class="testimonial-text">
+                    The strategic marketing approach was exactly what my book needed. Professional, responsive, and incredibly effective. I highly recommend Mason Mary to any author serious about their success!
+                </p>
+                <div class="testimonial-author">
+                    <img src="Rachael c.Duncan pic.webp" alt="Rachael c. Duncan" class="testimonial-author-img" onerror="this.src='https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=65&h=65&fit=crop&crop=face'">
+                    <div class="testimonial-author-info">
+                        <h4>Rachael c. Duncan</h4>
+                        <span>Published Author</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================
+         FOUNDER SECTION
+    ===================================================== -->
+    <section class="section">
+        <div class="founder-container">
+            <div class="founder-image-wrapper reveal-left">
+                <img src="mason mary.jpg" alt="Mason Mary" class="founder-image" onerror="this.src='https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=450&h=550&fit=crop&crop=face'">
+                <div class="founder-badge">
+                    <div class="number">100+</div>
+                    <div class="text">Happy Authors</div>
+                </div>
+            </div>
+            <div class="founder-content reveal-right">
+                <span class="section-subtitle">Meet Your Partner</span>
+                <h2>I'm <span class="highlight">Mason Mary</span></h2>
+                <p class="founder-title">Book Specialist Marketer</p>
+                <p class="founder-text">
+                    With a deep passion for books and marketing expertise, I've dedicated my career to helping authors succeed. Every book has a story worth telling, and every author deserves to have their work seen by readers who will love it.
+                </p>
+                <p class="founder-text">
+                    I believe in transparent, professional communication. That's why all our projects and conversations are handled via email – keeping everything documented, accountable, and organized. When you work with me, you know exactly where your project stands at every step.
+                </p>
+                <p class="founder-text">
+                    Let me help you transform your book into a success story.
+                </p>
+                <p class="founder-signature">Mason Mary</p>
+                <div class="founder-contact">
+                    <i class="fas fa-envelope"></i>
+                    <div class="founder-contact-text">
+                        <strong>Ready to start?</strong>
+                        <a href="mailto:masonmary536@gmail.com">masonmary536@gmail.com</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================
+         CONTACT SECTION
+    ===================================================== -->
+    <section class="section contact-section" id="contact">
+        <div class="section-header reveal">
+            <span class="section-subtitle">Get In Touch</span>
+            <h2 class="section-title">Let's Work <span class="highlight">Together</span></h2>
+            <p class="section-description">All projects are handled via email for complete transparency and accountability</p>
+        </div>
+        <div class="contact-container">
+            <div class="contact-info reveal-left">
+                <div class="contact-item">
+                    <div class="contact-item-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div class="contact-item-text">
+                        <h4>Email Me</h4>
+                        <p>Primary Contact</p>
+                        <a href="mailto:masonmary536@gmail.com">masonmary536@gmail.com</a>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-item-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="contact-item-text">
+                        <h4>Response Time</h4>
+                        <p>I respond to all emails within 24-48 hours</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-item-icon">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <div class="contact-item-text">
+                        <h4>Documentation</h4>
+                        <p>All communication kept for transparency</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-item-icon">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <div class="contact-item-text">
+                        <h4>Worldwide Service</h4>
+                        <p>Helping authors across the globe</p>
+                    </div>
+                </div>
+            </div>
+            <div class="contact-form-wrapper reveal-right">
+                <h3>Send a Message</h3>
+                <p class="form-description">Fill out the form and I'll get back to you within 24-48 hours</p>
+                <form action="https://formspree.io/f/xnjgqedz" method="POST">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Your Name *</label>
+                            <input type="text" name="name" placeholder="John Doe" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email Address *</label>
+                            <input type="email" name="email" placeholder="john@example.com" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Subject *</label>
+                        <input type="text" name="subject" placeholder="How can I help you?" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Type of Inquiry *</label>
+                        <select name="inquiry" required>
+                            <option value="">Select an option</option>
+                            <option value="Book Marketing Services">Book Marketing Services</option>
+                            <option value="Author Listing Request">Author Listing Request</option>
+                            <option value="Marketing Consultation">Marketing Consultation</option>
+                            <option value="Featured Author Inquiry">Featured Author Inquiry</option>
+                            <option value="General Question">General Question</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Your Message *</label>
+                        <textarea name="message" placeholder="Tell me about your book and marketing goals..." required></textarea>
+                    </div>
+                    <button type="submit" class="form-submit">
+                        <i class="fas fa-paper-plane"></i>
+                        Send Message
+                    </button>
+                    <p class="form-note">
+                        <i class="fas fa-lock"></i>
+                        Your information is secure and will only be used to respond to your inquiry
+                    </p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================
+         FOOTER
+    ===================================================== -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <div class="footer-logo">
+                    <img src="mason mary.jpg" alt="Mason Mary" class="footer-logo-img" onerror="this.src='https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=55&h=55&fit=crop&crop=face'">
+                    <span class="footer-logo-text">Mason Mary</span>
+                </div>
+                <p>Professional Book Specialist Marketer helping authors worldwide achieve their publishing dreams through strategic marketing and proven sales optimization techniques.</p>
+                <div class="footer-social">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h4>Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="#home"><i class="fas fa-chevron-right"></i> Home</a></li>
+                    <li><a href="#about"><i class="fas fa-chevron-right"></i> About Me</a></li>
+                    <li><a href="#services"><i class="fas fa-chevron-right"></i> Services</a></li>
+                    <li><a href="#authors"><i class="fas fa-chevron-right"></i> Featured Authors</a></li>
+                    <li><a href="#contact"><i class="fas fa-chevron-right"></i> Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Services</h4>
+                <ul class="footer-links">
+                    <li><a href="#services"><i class="fas fa-chevron-right"></i> Book Launch Strategy</a></li>
+                    <li><a href="#services"><i class="fas fa-chevron-right"></i> Marketing Campaigns</a></li>
+                    <li><a href="#services"><i class="fas fa-chevron-right"></i> Amazon Optimization</a></li>
+                    <li><a href="#services"><i class="fas fa-chevron-right"></i> Author Branding</a></li>
+                    <li><a href="#services"><i class="fas fa-chevron-right"></i> Sales Analytics</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Contact Info</h4>
+                <ul class="footer-links">
+                    <li><a href="mailto:masonmary536@gmail.com"><i class="fas fa-envelope"></i> masonmary536@gmail.com</a></li>
+                    <li><a href="#"><i class="fas fa-clock"></i> 24-48 Hour Response</a></li>
+                    <li><a href="#"><i class="fas fa-globe"></i> Worldwide Service</a></li>
+                    <li><a href="#"><i class="fas fa-shield-alt"></i> Email Only</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p class="footer-copyright">
+                &copy; 2024 <a href="#">Mason Mary</a>. All Rights Reserved. | Professional Book Marketing Services
+            </p>
+            <div class="footer-badges">
+                <div class="footer-badge">
+                    <i class="fas fa-lock"></i>
+                    <span>Secure</span>
+                </div>
+                <div class="footer-badge">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Verified</span>
+                </div>
+                <div class="footer-badge">
+                    <i class="fas fa-award"></i>
+                    <span>Professional</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =====================================================
+         BACK TO TOP BUTTON
+    ===================================================== -->
+    <div class="back-to-top">
+        <i class="fas fa-chevron-up"></i>
+    </div>
+
+    <!-- =====================================================
+         JAVASCRIPT
+    ===================================================== -->
+    <script>
+        // ==================== PRELOADER ====================
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                document.querySelector('.preloader').classList.add('hidden');
+            }, 2000);
+        });
+
+        // ==================== NAVBAR SCROLL ====================
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // ==================== MOBILE MENU ====================
+        const mobileToggle = document.querySelector('.mobile-toggle');
+        const navMenu = document.querySelector('.nav-menu');
+
+        mobileToggle.addEventListener('click', function() {
+            this.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+
+        // Close menu on link click
+        document.querySelectorAll('.nav-menu a').forEach(function(link) {
+            link.addEventListener('click', function() {
+                mobileToggle.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        });
+
+        // ==================== SCROLL REVEAL ANIMATIONS ====================
+        function revealElements() {
+            const reveals = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale');
+            
+            reveals.forEach(function(element) {
+                const windowHeight = window.innerHeight;
+                const elementTop = element.getBoundingClientRect().top;
+                const revealPoint = 120;
+                
+                if (elementTop < windowHeight - revealPoint) {
+                    element.classList.add('active');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', revealElements);
+        window.addEventListener('load', revealElements);
+
+        // ==================== BACK TO TOP ====================
+        const backToTop = document.querySelector('.back-to-top');
+
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 600) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+        });
+
+        backToTop.addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // ==================== SMOOTH SCROLL ====================
+        document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const offsetTop = target.getBoundingClientRect().top + window.pageYOffset - 85;
+                    window.scrollTo({
+                        top: offsetTop,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // ==================== FORM SUBMIT ANIMATION ====================
+        const contactForm = document.querySelector('form');
+        if (contactForm) {
+            contactForm.addEventListener('submit', function() {
+                const submitBtn = this.querySelector('.form-submit');
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+                submitBtn.disabled = true;
+            });
+        }
+
+        // ==================== CONSOLE LOG ====================
+        console.log('%c✅ Mason Mary Website Loaded Successfully!', 'color: #c9a227; font-size: 18px; font-weight: bold;');
+        console.log('%c📧 Contact: masonmary536@gmail.com', 'color: #b8b8c0; font-size: 14px;');
+    </script>
+
+</body>
+</html>
